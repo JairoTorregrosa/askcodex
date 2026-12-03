@@ -21,9 +21,8 @@
 
 use std::path::{Path, PathBuf};
 
-/// The placeholders the project declares, in `GOVERNANCE.md`, `AGENTS.md`
-/// and the pull-request template. A fixture may contain these and nothing
-/// else that looks like an identifier.
+/// The placeholders the project declares (see `docs/TESTING.md`). A fixture
+/// may contain these and nothing else that looks like an identifier.
 const PLACEHOLDERS: &[&str] = &[
     "acct_REDACTED",
     "user_REDACTED",

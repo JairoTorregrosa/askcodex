@@ -14,7 +14,7 @@ This is a server-side fact, not a contract. Candidate work:
 1. Re-run the probe matrix each release and record the date in
    `docs/PROTOCOL.md` §5, so no belief about the backend goes stale.
 2. Expose a knob only after a real call proves the server honors it, and
-   ship the transcript as the PR's behavior evidence.
+   ship the transcript as evidence in the PR.
 3. Fail loudly if a response ever arrives as a non-PNG payload rather
    than writing whatever came back.
 
