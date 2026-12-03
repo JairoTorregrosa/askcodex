@@ -209,9 +209,8 @@ shfmt -d -i 4 install.sh tests/install.bats
 Default tests are offline, using fake credentials and loopback HTTP servers.
 Live tests are ignored by default and require explicit execution plus
 authorization gates; see [testing](docs/TESTING.md). See [AGENTS.md](AGENTS.md)
-for contributor instructions, [design](DESIGN.md) for architecture,
-[protocol evidence](docs/PROTOCOL.md) for backend observations, and
-[governance](GOVERNANCE.md) for review requirements.
+for contributor instructions, [design](DESIGN.md) for architecture, and
+[protocol evidence](docs/PROTOCOL.md) for backend observations.
 
 ## License
 

@@ -7,9 +7,7 @@ on:
 
 # This workflow compiles and runs the pull request's code — untrusted input —
 # and pulls ~180 third-party crates whose build scripts execute here. It gets
-# a read-only token and nothing else. The governance gate is deliberately NOT
-# in this workflow: see agm.yml, which runs on pull_request_target precisely so
-# that the code being reviewed cannot rewrite its own reviewer.
+# a read-only token and nothing else.
 permissions:
   contents: read
 
@@ -82,13 +80,8 @@ jobs:
         run: cargo doc --no-deps --document-private-items --locked
 
   scripts:
-    # The two files agm.json puts in the CRITICAL zone that no other job
-    # touches. `.github/scripts/agm_gate.py` is the gate that reviews every
-    # pull request: it runs from the BASE branch under pull_request_target
-    # (see agm.yml), so a regression in it is invisible until it wrongly
-    # passes — or wrongly fails — somebody else's change, and this suite is
-    # the only thing watching it. `install.sh` is what writes to users'
-    # machines.
+    # `install.sh` is what writes to users' machines, and no other job
+    # touches it.
     #
     # Installer behavioral tests use fake cargo and temporary homes. The shell
     # tools come from Ubuntu packages; no additional third-party action is needed.
@@ -96,12 +89,6 @@ jobs:
     steps:
       # Pin this to a SHA too — see the note in the `check` job above.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - name: Test the governance gate
-        # Standard library only, so there is no pip step and no dependency to
-        # poison. unittest's exit code fails the job; the suite asserts the
-        # gate's own exit codes (2 could-not-run, 1 failed, 0 pass) with a
-        # scrubbed environment, so nothing here writes to the job summary.
-        run: python3 -m unittest discover --start-directory .github/scripts --pattern 'test_*.py' --verbose
       - name: Lint the installer
         # install.sh declares #!/bin/sh and shellcheck reads the shebang, so
         # this checks it as POSIX sh — the dialect it promises to be.

@@ -82,5 +82,3 @@ Errors have stable codes independent of wording. Structured operational diagnost
 Original redacted captures and adapted test fixtures are separate artifacts. A synthetic sentinel change is never represented as a live capture.
 
 The migration matrix covers command compatibility, isolated credentials, complete/failed streams, bounded inputs, installation, generated docs, and deployment. Tests exercise the real binary and loopback HTTP, plus isolated storage failure and cross-process lock scenarios. Live tests remain explicitly ignored unless deliberately enabled.
-
-Source extraction does not reduce review severity: auth subtree changes remain critical and HTTP subtree changes remain high. Automated evidence is separate from maintainer merge authorization and human review.

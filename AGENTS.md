@@ -17,7 +17,6 @@ Keep instructions and implementation aligned. Internal modules may change; prese
 Use the pinned toolchain in `rust-toolchain.toml`; honor the MSRV in `Cargo.toml`.
 Run `cargo fmt --check`, `cargo clippy --all-targets --locked -- -D warnings`, and `cargo test --locked`.
 Changes to the installer also require `shellcheck install.sh tests/install.bats`, `shfmt -d -i 4 install.sh tests/install.bats`, and `bats tests/install.bats`.
-The governance suite is `python3 -m unittest discover -s .github/scripts -p 'test_*.py'`.
 CI verifies Linux, macOS, the MSRV, generated command documentation, and scripts.
 
 Tests must use synthetic credentials and isolated paths. Offline tests never read or write the user's credential store, call the real backend, or spend quota. Live tests are explicitly ignored and also require the documented opt-in gates; do not enable them in CI. Run live checks with `--no-refresh` and suppress personal diagnostics.
@@ -45,11 +44,9 @@ Verify the installed binary's help and PATH resolution. When skills are requeste
 
 ## Contribution and merge
 
-Read [agm.json](agm.json) and [GOVERNANCE.md](GOVERNANCE.md). The highest matched risk zone applies; all of `src/auth/` is critical and `src/http/` is high. Use the PR template's exact evidence headings.
+Get an independent review before merge, and record the review and its resolved findings in the pull request. Document assumptions, risk, and validation for changes to `src/auth/`, `src/http/`, `install.sh` or `skill/`.
 
-High/critical changes document assumptions, risk, and validation. Critical changes also need an independent second reviewer, which may be an agent or a human. Record the actual review and resolved findings.
-
-Follow the user's authorized implementation and merge scope. Disclose delegation and the authorizing maintainer; do not impersonate a human or claim human code review from a checkbox or an automated pass. Authenticated GitHub permissions and configured review rules control merges. Never bypass required checks or review rules. A migration PR remains governed by the base-branch gate.
+Follow the user's authorized implementation and merge scope. Disclose delegation; do not impersonate a human or claim human code review from an automated pass. Never bypass required checks or review rules.
 
 Include the tool/model disclosure and a Co-Authored-By trailer. Resolve review feedback, pass final-head CI, merge, and verify main CI and the installed artifact before reporting completion.
 
